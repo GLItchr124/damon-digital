@@ -1,0 +1,323 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { site, plans, turnaround } from '../config';
+
+import hero from '../assets/hero.jpg';
+import how from '../assets/how.jpg';
+import cafe from '../assets/cafe.jpg';
+import barber from '../assets/barber.jpg';
+import salon from '../assets/salon.jpg';
+
+const reasons = [
+  {
+    title: 'People read the replies.',
+    body: "Before picking a place, customers scroll through your reviews. When the owner responds, it shows somebody's paying attention.",
+  },
+  {
+    title: "A bad review isn't the end.",
+    body: 'A calm, honest reply can bring that customer back. It also tells everyone else you handle problems well.',
+  },
+  {
+    title: "You're busy enough.",
+    body: "Good replies take time you probably don't have. That's the part I take off your plate.",
+  },
+];
+
+const steps = [
+  {
+    title: 'Add me as a manager',
+    body: 'You give me access to your Google Business Profile. It takes about two minutes, and you can remove me whenever you want.',
+  },
+  {
+    title: 'Tell me how you talk',
+    body: "Fill out a short form about your tone, who signs the replies, and anything that's off limits.",
+  },
+  {
+    title: 'I handle the rest',
+    body: `New reviews get a reply within ${turnaround}. If one's negative, I'll send it to you to look over first.`,
+  },
+];
+
+const tiles = [
+  { src: cafe, caption: 'Coffee shops', alt: 'A barista serving a drink at the espresso machine' },
+  { src: barber, caption: 'Barbers', alt: 'Barber scissors in a leather holster' },
+  { src: salon, caption: 'Restaurants', alt: 'A restaurant dining room in afternoon light' },
+];
+
+const benefits = [
+  { title: 'Real replies', body: 'Every reply is written for that specific review. No copy and paste.' },
+  { title: 'Help with bad reviews', body: 'I write careful responses and run them by you before they go live.' },
+  { title: 'Your voice', body: "Replies sound like you, and they're signed however you want." },
+  {
+    title: 'More reviews',
+    body: 'On Growth, I set you up with a simple system to get more customers leaving reviews.',
+  },
+];
+
+const faqs = [
+  { q: 'Do we have to meet?', a: 'Nope. Everything happens over email, from setup to approvals.' },
+  {
+    q: 'Will the replies sound like a robot?',
+    a: 'No. Each one responds to what the customer actually said, in your tone.',
+  },
+  { q: 'What if I want to stop?', a: 'Just email me and remove my access. No contracts.' },
+];
+
+const rating = 2;
+const starPath =
+  'M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5z';
+---
+
+<Layout>
+  <header class="nav">
+    <nav class="container nav__inner" aria-label="Main">
+      <a href="/" class="wordmark" aria-label="Damon Digital, home">{site.name}</a>
+      <div class="nav__links">
+        <a class="nav__link" href="#how">How it works</a>
+        <a class="nav__link" href="#pricing">Pricing</a>
+        <a class="btn btn--primary" href="#start">Get started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <p class="eyebrow load" style="--d:0">Google review replies for San Diego businesses</p>
+      <h1 id="hero-title" class="h1 load" style="--d:1">Every review,<br /><em>answered well.</em></h1>
+      <div class="hero__row load" style="--d:2">
+        <p class="lead">
+          I'm Damon. I write real replies to your Google reviews, the five star ones and the rough ones, so
+          people checking you out can tell someone actually cares.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#start">Get started</a>
+          <a class="btn btn--secondary" href="#example">See an example</a>
+        </div>
+      </div>
+      <div class="hero__media media zoom load" style="--d:3">
+        <Image
+          src={hero}
+          alt="A small shop owner smiling while planning at her counter"
+          widths={[640, 960, 1280, 1600, 2000, 2400]}
+          sizes="(max-width: 1304px) calc(100vw - 40px), 1240px"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- 3. Example -->
+    <section id="example" class="section container" aria-labelledby="example-title">
+      <h2 id="example-title" class="eyebrow reveal">Here's what that looks like</h2>
+      <div class="example__card seq reveal">
+        <figure class="example__review">
+          <div class="stars" role="img" aria-label={`${rating} out of 5 stars`}>
+            {
+              Array.from({ length: 5 }, (_, i) => (
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d={starPath}
+                    fill={i < rating ? 'currentColor' : 'none'}
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              ))
+            }
+          </div>
+          <blockquote class="example__quote">
+            <p>
+              &ldquo;Food was great but we waited 40 minutes for a table even with a reservation. Not sure
+              we'll be back.&rdquo;
+            </p>
+          </blockquote>
+          <figcaption class="example__meta">Sample review</figcaption>
+        </figure>
+        <div class="example__reply">
+          <p class="eyebrow eyebrow--accent">Sample reply</p>
+          <p>
+            Hi Jordan, thanks for the kind words about the food, and I'm really sorry about the wait. If you
+            have a reservation, your table should be ready. Period.
+          </p>
+          <p>
+            We've changed how we handle Friday nights so this doesn't happen again. Next time you're in, ask
+            for me at the front. Dessert's on us.
+          </p>
+          <p class="example__sign">Maria, owner</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why -->
+    <section class="section container" aria-labelledby="why-title">
+      <h2 id="why-title" class="h2 reveal">Why bother replying?</h2>
+      <div class="why__grid">
+        {
+          reasons.map((r, i) => (
+            <article class="why__item reveal" style={`--i:${i}`}>
+              <h3 class="h3-serif">{r.title}</h3>
+              <p class="body-2">{r.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 5. How it works -->
+    <section id="how" class="section container how" aria-labelledby="how-title">
+      <div class="how__media media zoom reveal">
+        <Image
+          src={how}
+          alt="Someone checking their phone next to an espresso"
+          widths={[360, 480, 640, 800, 933]}
+          quality={72}
+          sizes="(max-width: 860px) calc(100vw - 40px), 520px"
+        />
+      </div>
+      <div>
+        <p class="eyebrow reveal">How it works</p>
+        <h2 id="how-title" class="h2 reveal">Getting started is easy.</h2>
+        <ol class="steps">
+          {
+            steps.map((s, i) => (
+              <li class="step reveal" style={`--i:${i}`}>
+                <span class="step__num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 class="h3">
+                    <span class="visually-hidden">Step {i + 1}: </span>
+                    {s.title}
+                  </h3>
+                  <p class="body-2">{s.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Photo row -->
+    <section class="section container" aria-labelledby="spots-title">
+      <div class="split-head">
+        <h2 id="spots-title" class="h2 reveal">Made for the spots you love around town.</h2>
+        <p class="lead reveal" style="--i:1">
+          Coffee shops, barbers, salons, restaurants. If you've got a Google listing, I can help.
+        </p>
+      </div>
+      <div class="tiles">
+        {
+          tiles.map((t, i) => (
+            <figure class="tile reveal" style={`--i:${i}`}>
+              <div class="tile__media">
+                <Image src={t.src} alt={t.alt} widths={[320, 480, 640, 880]} quality={72} sizes="(max-width: 600px) calc(100vw - 40px), 400px" />
+              </div>
+              <figcaption>{t.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 7. What you get -->
+    <section class="band" aria-labelledby="get-title">
+      <div class="container get">
+        <h2 id="get-title" class="h2 reveal">What you get.</h2>
+        <div class="get__grid">
+          {
+            benefits.map((b, i) => (
+              <div class="get__item reveal" style={`--i:${i % 2}`}>
+                <h3 class="h3">{b.title}</h3>
+                <p>{b.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pricing -->
+    <section id="pricing" class="section container" aria-labelledby="pricing-title">
+      <div class="pricing__head">
+        <h2 id="pricing-title" class="h2 reveal">Straightforward pricing.</h2>
+        <p class="lead reveal">Monthly, and you can cancel whenever.</p>
+      </div>
+      <div class="plans">
+        {
+          plans.map((p, i) => (
+            <article
+              class:list={['plan', 'reveal', { 'plan--dark': p.featured, 'on-dark': p.featured }]}
+              style={`--i:${i}`}
+              aria-labelledby={`plan-${i}`}
+            >
+              <h3 id={`plan-${i}`} class="eyebrow">
+                {p.name}
+              </h3>
+              <p class="plan__price">
+                <span class="plan__amount">${p.price}</span>
+                <span class="plan__period">/ {p.period}</span>
+              </p>
+              {p.description && <p class="plan__desc">{p.description}</p>}
+              {p.intro && <p class="plan__desc">{p.intro}</p>}
+              {p.features.length > 0 && (
+                <ul class="plan__features">
+                  {p.features.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              )}
+              <div class="plan__cta">
+                <a
+                  class:list={['btn', p.featured ? 'btn--primary' : 'btn--secondary']}
+                  href="#start"
+                  aria-label={`${p.cta}, $${p.price} per ${p.period}`}
+                >
+                  {p.cta}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 9. Questions -->
+    <section class="section section--last container faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="h2 reveal">Questions.</h2>
+      <dl class="faq__list">
+        {
+          faqs.map((f) => (
+            <div class="faq__item reveal">
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer id="start" class="footer on-dark" aria-labelledby="start-title">
+    <div class="container">
+      <h2 id="start-title" class="h-footer reveal">Let your reviews <em>work for you.</em></h2>
+      <p class="lead footer__lead reveal">
+        Send me your business name and a link to your Google profile. I'll get back to you within a day.
+      </p>
+      <div class="footer__cta reveal">
+        <a class="btn btn--primary btn--lg" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="footer__bar">
+        <span class="wordmark">{site.name}</span>
+        <p class="footer__meta">
+          {site.location} · <a href={site.url}>{site.domain}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>

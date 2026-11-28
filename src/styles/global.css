@@ -687,6 +687,54 @@ a {
   }
 }
 
+/* ---------- About ---------- */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(48px, 8vw, 128px);
+  align-items: center;
+}
+
+.about__text {
+  max-width: 560px;
+}
+
+.about .eyebrow {
+  margin-bottom: 20px;
+}
+
+.about .lead {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.about .body-2 {
+  margin-top: 20px;
+  max-width: 52ch;
+}
+
+.about__cta {
+  margin-top: 36px;
+}
+
+.about__media {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  /* photo above the text on mobile */
+  .about__media {
+    order: -1;
+    justify-self: start;
+  }
+}
+
 /* ---------- What you get ---------- */
 .get {
   display: grid;

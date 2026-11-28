@@ -8,6 +8,7 @@ import how from '../assets/how.jpg';
 import cafe from '../assets/cafe.jpg';
 import barber from '../assets/barber.jpg';
 import salon from '../assets/salon.jpg';
+import damon from '../assets/damon.jpg';
 
 const reasons = [
   {
@@ -221,6 +222,34 @@ const starPath =
             </figure>
           ))
         }
+      </div>
+    </section>
+
+    <!-- 6b. About -->
+    <section id="about" class="section container about" aria-labelledby="about-title">
+      <div class="about__text">
+        <p class="eyebrow reveal">Who you're working with</p>
+        <h2 id="about-title" class="h2 reveal">Hi, I'm <em>Damon.</em></h2>
+        <p class="lead reveal">
+          I'm based in San Diego, and I started Damon Digital to help local businesses show their customers
+          they're listening.
+        </p>
+        <p class="body-2 reveal">
+          Every reply is written by me. Not a template, not a bot. When you email, you're talking to me
+          directly, and you'll hear back within a day.
+        </p>
+        <div class="about__cta reveal">
+          <a class="btn btn--secondary" href="#start">Say hi</a>
+        </div>
+      </div>
+      <div class="about__media media zoom reveal">
+        <Image
+          src={damon}
+          alt="Damon, founder of Damon Digital"
+          widths={[360, 480, 640, 880]}
+          quality={72}
+          sizes="(max-width: 860px) min(calc(100vw - 40px), 420px), 420px"
+        />
       </div>
     </section>
 

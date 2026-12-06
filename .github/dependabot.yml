@@ -1,0 +1,10 @@
+# Opens a pull request when a package (Astro, fonts, etc.) has an update or a security fix.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      all-packages:
+        patterns: ['*']

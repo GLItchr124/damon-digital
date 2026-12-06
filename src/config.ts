@@ -42,7 +42,7 @@ export const plans: Plan[] = [
     description: '',
     intro: 'Everything in Starter, plus:',
     features: [
-      'A system to get more reviews: a QR code card for your counter and a review request text or email you can send customers',
+      'A system to get more reviews: a QR code card for your counter and a review request text or email to send every customer',
       'Small updates to your Google profile',
       'A short monthly report',
     ],
